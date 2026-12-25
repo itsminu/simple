@@ -1,4 +1,32 @@
 
+Gemini
+새 채팅
+라이브러리
+이미지
+예약
+학생
+맞춤설정
+새 노트북
+★국내 주식시장 등락률 TOP 30 분석 리포트
+★단타 후보 종목 분석★
+심플한 삶 100가지 리스트
+단타 매매 분석
+주식 시장 분석 리포트
+📌유튜브 쇼츠 니치 10선
+구글 스튜디오 무료 모델 선택 가이드
+토모큐브 단타 분석
+메시지 전송 기능 안내
+제미나이 교육용 안내
+주식 단타 분석
+깃허브 무료 한도
+국내 주식 장중 단타 후보 분석
+유튜브 영상 정리 요청
+https://youtu.be/2Ulz3uRR5pw?si=g8_6hxMTAkd3QZsS 이런 실사스타일의 디오라마 AI 영상을 만들고 싶은데 분석해봐
+실사 미니어처 요리 AI 제작 분석
+엑셀 B열과 H열 데이터 비교 방법
+★청평_동화책_0916
+Gemini와의 대화
+심플하게 살기를 시작하려고 해 첨부한 파일을 참고해서 정리하면 좋은 것 100개 리스트 작성해줘
 
 심플한 삶을 시작하려는 마음 정말 멋져요. 첨부해주신 나만의정리력1.pdf에는 1번부터 54번까지 디지털·돈·공간·루틴 정리가 잘 담겨 있고, 55~60번은 비워져 있네요. 이 리스트를 바탕으로 100개까지 확장해 카테고리로 묶어 드릴게요. (기존 항목은 살리거나 구체화했고, 중복을 줄여 번호를 매겼습니다.)   
 나만의정리력1.pdf
@@ -544,9 +572,9 @@ I will now update index.html to remove the PAPER DIARY label from the header whi
 
 Removed the PAPER DIARY badge text from the header in index.html while keeping the date pill, title, subtitle, Made by Ubyulna credit, checklist, stats, custom habits, delete-with-undo, filters, and localStorage persistence intact.
 
-HTML 파일로 만들어줘
+위의 만들어진 앱을 HTML 파일로 만들어줘
 
-지금까지 반영된 정리하기 챌린지 웹앱을 단독 HTML 파일로 저장했어요. 스마트폰이나 PC 브라우저에서 바로 열어서 사용할 수 있습니다.
+지금까지 수정한 내용(100개 체크리스트, 13번 '블로그 임시저장글 정리하기', '나눔' 표현, 부제 오늘의 작은 비움으로 마음이 가벼워지는 시간, 하단 Made by Ubyulna, PAPER DIARY 제거, 달성률 통계, 습관 추가, 삭제 및 되돌리기, localStorage 저장)이 모두 담긴 단일 HTML 파일을 만들었습니다.
 
 HTML 아이콘
 정리하기_챌린지
@@ -566,64 +594,78 @@ HTML 아이콘
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>정리하기 챌린지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f1e7;
-      --paper: #fffdf9;
-      --paper-alt: #faf5ec;
-      --ink: #362f29;
-      --muted: #7a6f64;
-      --line: #e4dac9;
+      --bg-desk: #efe9df;
+      --paper: #fcfaf5;
+      --paper-warm: #f6f1e7;
+      --ink: #3a342e;
+      --ink-soft: #756c62;
+      --line: #e4ddd0;
       --accent: #8c6d53;
-      --accent-soft: #efe6dc;
-      --success: #5f7a61;
-      --danger: #b4534a;
-      --shadow: 0 10px 30px rgba(54, 47, 41, 0.08);
+      --accent-soft: #ebe2d5;
+      --sage: #6f826c;
+      --sage-soft: #e6ede5;
+      --danger: #b5655d;
+      --shadow: 0 12px 32px rgba(58, 52, 46, 0.08);
+      --radius: 18px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       margin: 0;
-      padding: 20px 14px 64px;
+      min-height: 100vh;
       background:
-        radial-gradient(circle at top left, rgba(140, 109, 83, 0.08), transparent 45%),
-        var(--bg);
+        radial-gradient(circle at 15% 10%, rgba(140, 109, 83, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(111, 130, 108, 0.08), transparent 45%),
+        var(--bg-desk);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 20px 14px 64px;
       line-height: 1.5;
     }
 
-    .app {
-      max-width: 780px;
+    .diary-wrap {
+      max-width: 720px;
       margin: 0 auto;
-    }
-
-    .diary-header {
       background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 24px 22px 20px;
+      border-radius: 24px;
       box-shadow: var(--shadow);
-      position: relative;
+      border: 1px solid var(--line);
       overflow: hidden;
+      position: relative;
     }
 
-    .diary-header::before {
+    .diary-wrap::before {
       content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 6px;
-      background: linear-gradient(90deg, #b89b7e, #8c6d53, #5f7a61);
+      display: block;
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--accent) 0 14px,
+        transparent 14px 26px
+      );
+      opacity: 0.35;
     }
 
-    .top-meta {
+    header {
+      padding: 24px 24px 18px;
+      border-bottom: 1px dashed var(--line);
+      background: linear-gradient(180deg, var(--paper-warm) 0%, var(--paper) 100%);
+    }
+
+    .header-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
@@ -632,188 +674,224 @@ HTML 아이콘
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
-      color: var(--muted);
-      background: var(--paper-alt);
-      border: 1px solid var(--line);
-      padding: 4px 10px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
       border-radius: 999px;
+      font-weight: 500;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(24px, 5vw, 32px);
+      font-family: "Gaegu", "Noto Sans KR", cursive;
+      font-size: clamp(2rem, 5vw, 2.55rem);
       font-weight: 700;
       letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      margin: 6px 0 2px;
-      font-size: 15px;
-      color: var(--muted);
-    }
-
-    .maker {
-      margin: 0;
-      font-size: 12px;
-      color: #9a8d80;
-      letter-spacing: 0.02em;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .stat-card {
-      background: var(--paper-alt);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .stat-value {
-      font-size: 22px;
-      font-weight: 700;
-      margin-top: 2px;
       color: var(--ink);
     }
 
-    .progress-wrap {
-      margin-top: 14px;
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
     }
 
-    .progress-bar {
+    .credit {
+      margin: 6px 0 0;
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      opacity: 0.85;
+      letter-spacing: 0.02em;
+    }
+
+    .stats-card {
+      margin: 18px 24px 0;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      background: var(--paper-warm);
+      border: 1px solid var(--line);
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .stats-label {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .stats-value {
+      font-family: "Gaegu", sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--sage);
+      line-height: 1;
+    }
+
+    .stats-sub {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      margin-left: 6px;
+      font-family: "Noto Sans KR", sans-serif;
+    }
+
+    .progress-track {
       width: 100%;
       height: 12px;
-      background: var(--accent-soft);
       border-radius: 999px;
+      background: #e7e0d4;
       overflow: hidden;
-      border: 1px solid var(--line);
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #8c6d53, #5f7a61);
       border-radius: 999px;
-      transition: width 0.25s ease;
+      background: linear-gradient(90deg, var(--accent), var(--sage));
+      transition: width 0.35s ease;
     }
 
-    .panel {
-      background: var(--paper);
+    .add-habit-box {
+      margin: 16px 24px 0;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: #fff;
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px;
-      margin-top: 14px;
-      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .add-form {
-      display: grid;
-      grid-template-columns: 150px 1fr auto;
+    .add-habit-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .add-habit-form {
+      display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    @media (max-width: 600px) {
-      .add-form {
-        grid-template-columns: 1fr;
-      }
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    select, input[type="text"], button {
-      font-family: inherit;
-      font-size: 14px;
-      border-radius: 12px;
+    .add-habit-form select,
+    .add-habit-form input {
       border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
       outline: none;
     }
 
-    select, input[type="text"] {
-      background: var(--paper-alt);
-      color: var(--ink);
-      padding: 11px 13px;
+    .add-habit-form select {
+      min-width: 130px;
     }
 
-    select:focus, input[type="text"]:focus {
+    .add-habit-form input {
+      flex: 1 1 200px;
+    }
+
+    .add-habit-form input:focus,
+    .add-habit-form select:focus,
+    .search-input:focus {
       border-color: var(--accent);
-      background: #fff;
     }
-
-    .btn {
-      padding: 11px 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.08s ease, opacity 0.15s ease;
-    }
-
-    .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       background: var(--accent);
       color: #fff;
-      border-color: var(--accent);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .toolbar {
+      padding: 16px 24px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
     }
 
     .btn-ghost {
-      background: var(--paper-alt);
-      color: var(--ink);
-      font-size: 12px;
-      padding: 7px 11px;
+      border: 1px solid var(--line);
+      background: var(--paper-warm);
+      color: var(--ink-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    .controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 12px;
-    }
-
-    .search-box {
-      flex: 1 1 220px;
-    }
-
-    .chip-row {
+    .category-tabs {
       display: flex;
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 4px;
-      margin-top: 12px;
       scrollbar-width: thin;
     }
 
-    .chip {
-      white-space: nowrap;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--paper-alt);
+    .tab-btn {
       border: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 13px;
+      background: #fff;
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
       cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
     }
 
-    .chip.active {
-      background: var(--accent);
+    .tab-btn.active {
+      background: var(--sage);
+      border-color: var(--sage);
       color: #fff;
-      border-color: var(--accent);
-      font-weight: 600;
+      font-weight: 500;
     }
 
-    .list {
-      margin-top: 14px;
+    .checklist {
+      padding: 8px 24px 28px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -823,87 +901,106 @@ HTML 아이콘
       display: flex;
       align-items: center;
       gap: 12px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 14px;
       padding: 12px 14px;
-      box-shadow: 0 3px 10px rgba(54, 47, 41, 0.04);
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      transition: background 0.2s ease, opacity 0.2s ease;
     }
 
     .item.done {
-      background: #f5f2eb;
-      opacity: 0.78;
+      background: var(--sage-soft);
+      border-color: #d3dfd1;
     }
 
-    .item input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--success);
+    .check-btn {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 8px;
+      border: 2px solid var(--accent);
+      background: #fff;
+      display: grid;
+      place-items: center;
       cursor: pointer;
-      flex-shrink: 0;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0;
+    }
+
+    .item.done .check-btn {
+      background: var(--sage);
+      border-color: var(--sage);
     }
 
     .item-body {
       flex: 1;
       min-width: 0;
+      cursor: pointer;
     }
 
     .item-title {
-      font-size: 15px;
-      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--ink);
       word-break: break-word;
     }
 
     .item.done .item-title {
       text-decoration: line-through;
-      color: var(--muted);
+      color: var(--ink-soft);
     }
 
-    .item-cat {
-      display: inline-block;
-      font-size: 11px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-top: 4px;
+    .item-meta {
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
     }
 
     .delete-btn {
       width: 32px;
       height: 32px;
-      border-radius: 10px;
-      border: 1px solid transparent;
+      min-width: 32px;
+      border-radius: 9px;
+      border: none;
       background: transparent;
-      color: var(--muted);
-      font-size: 16px;
-      font-weight: 700;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
       cursor: pointer;
-      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .delete-btn:hover {
+      background: rgba(181, 101, 93, 0.12);
       color: var(--danger);
-      background: rgba(180, 83, 74, 0.1);
-      border-color: rgba(180, 83, 74, 0.25);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%) translateY(20px);
-      background: #362f29;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(18px);
+      background: #3a342e;
       color: #fff;
       padding: 10px 16px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 0.86rem;
       display: flex;
       align-items: center;
       gap: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.2s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 50;
     }
 
@@ -914,85 +1011,103 @@ HTML 아이콘
     }
 
     .toast button {
-      background: #fff;
-      color: #362f29;
       border: none;
+      background: #e6d7c3;
+      color: #3a342e;
+      font-weight: 700;
       border-radius: 999px;
       padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 700;
       cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 520px) {
+      header, .stats-card, .add-habit-box, .toolbar, .checklist {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .stats-card, .add-habit-box {
+        margin-left: 16px;
+        margin-right: 16px;
+      }
+      .btn-primary {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="diary-header">
-      <div class="top-meta">
-        <span class="date-pill" id="todayDate">오늘</span>
-        <button class="btn btn-ghost" id="resetBtn" type="button">초기화</button>
+  <div class="diary-wrap">
+    <header>
+      <div class="header-top">
+        <span class="date-pill" id="todayPill">오늘의 기록</span>
       </div>
       <h1>정리하기 챌린지</h1>
       <p class="subtitle">오늘의 작은 비움으로 마음이 가벼워지는 시간</p>
-      <p class="maker">Made by Ubyulna</p>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">달성률</div>
-          <div class="stat-value" id="rateText">0%</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">완료한 항목</div>
-          <div class="stat-value" id="doneText">0 / 0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">남은 항목</div>
-          <div class="stat-value" id="leftText">0개</div>
-        </div>
-      </div>
-
-      <div class="progress-wrap">
-        <div class="progress-bar">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-      </div>
+      <p class="credit">Made by Ubyulna</p>
     </header>
 
-    <section class="panel">
-      <form class="add-form" id="addForm">
-        <select id="categorySelect" aria-label="카테고리 선택">
-          <option value="디지털·스마트폰">디지털·스마트폰</option>
-          <option value="돈·금융">돈·금융</option>
-          <option value="책상·서류">책상·서류</option>
-          <option value="옷·뷰티">옷·뷰티</option>
-          <option value="주방·식생활">주방·식생활</option>
-          <option value="욕실·생활">욕실·생활</option>
-          <option value="루틴·마음">루틴·마음</option>
-        </select>
-        <input id="habitInput" type="text" placeholder="나만의 습관 추가하기 (예: 자기 전 물 한 잔)" maxlength="80" required />
-        <button class="btn btn-primary" type="submit">추가</button>
-      </form>
-
-      <div class="controls">
-        <input class="search-box" id="searchInput" type="text" placeholder="정리 항목 검색..." />
-        <label style="font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
-          <input type="checkbox" id="hideDone" /> 완료 숨기기
-        </label>
+    <section class="stats-card" aria-label="달성률 통계">
+      <div class="stats-row">
+        <span class="stats-label">나의 정리 달성률</span>
+        <div>
+          <span class="stats-value" id="rateText">0%</span>
+          <span class="stats-sub" id="countText">0 / 100 완료</span>
+        </div>
       </div>
-
-      <div class="chip-row" id="chipRow"></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
     </section>
 
-    <main class="list" id="listContainer"></main>
+    <section class="add-habit-box" aria-label="나만의 습관 추가하기">
+      <div class="add-habit-title">나만의 습관 추가하기</div>
+      <form class="add-habit-form" id="addHabitForm">
+        <select id="habitCategory" aria-label="카테고리 선택">
+          <option value="나만의 습관">나만의 습관</option>
+          <option value="디지털·스마트폰">디지털·스마트폰</option>
+          <option value="돈·금융·소비">돈·금융·소비</option>
+          <option value="책상·서류·학습">책상·서류·학습</option>
+          <option value="옷·신발·뷰티">옷·신발·뷰티</option>
+          <option value="주방·식생활">주방·식생활</option>
+          <option value="욕실·건강·생활">욕실·건강·생활</option>
+          <option value="시간·루틴·마음">시간·루틴·마음</option>
+        </select>
+        <input
+          type="text"
+          id="habitInput"
+          placeholder="예: 자기 전 폰 멀리 두기, 영수증 바로 버리기"
+          maxlength="80"
+          required
+        />
+        <button type="submit" class="btn-primary">추가하기</button>
+      </form>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-row">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="정리 항목 검색..."
+          aria-label="정리 항목 검색"
+        />
+        <button type="button" class="btn-ghost" id="resetBtn">초기화</button>
+      </div>
+      <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="카테고리 필터"></div>
+    </section>
+
+    <main class="checklist" id="checklist" aria-live="polite"></main>
   </div>
 
-  <div class="toast" id="toast">
-    <span id="toastMsg">항목을 삭제했어요.</span>
-    <button id="undoBtn" type="button">되돌리기</button>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastMsg">항목이 삭제되었습니다.</span>
+    <button type="button" id="undoBtn">되돌리기</button>
   </div>
 
   <script>
-    const STORAGE_KEY = "declutter_challenge_v1";
+    const STORAGE_KEY = "tidy_challenge_v1";
 
     const DEFAULT_ITEMS = [
       ["디지털·스마트폰", "정리할 것을 정리할 것 (실천 계획 세우기)"],
@@ -1015,50 +1130,50 @@ HTML 아이콘
       ["디지털·스마트폰", "PC 바탕화면·다운로드 폴더 정리하기"],
       ["디지털·스마트폰", "메신저 파일·채팅방 백업 및 비우기"],
       ["디지털·스마트폰", "구독 서비스·정기결제 목록 정리하기"],
-      ["돈·금융", "자산 현황 정리하기 (자산 로드맵)"],
-      ["돈·금융", "가계부 정리하기 (수입·지출·고정비)"],
-      ["돈·금융", "기프티콘·쿠폰 정리하기 (유효기간·사용처)"],
-      ["돈·금융", "통장 정리하기 (휴면·목적별 계좌)"],
-      ["돈·금융", "신용·체크카드 정리하기 (혜택·연회비 비교)"],
-      ["돈·금융", "포인트·마일리지 정리하기 (소멸 예정 확인)"],
-      ["돈·금융", "영수증 정리하기 (실비보험 청구·연말정산)"],
-      ["돈·금융", "위시리스트 정리하기 (30일 룰로 선별)"],
-      ["돈·금융", "청구서·고지서 정리하기 (자동이체 전환·보관 기준)"],
-      ["돈·금융", "지갑 속 정리하기 (동전·멤버십·신분증)"],
-      ["돈·금융", "보험 증권·보장 내역 정리하기"],
-      ["돈·금융", "대출·할부 스케줄 정리하기"],
-      ["돈·금융", "투자 포트폴리오·계좌 정리하기"],
-      ["돈·금융", "세금·증빙 서류 폴더 정리하기"],
-      ["돈·금융", "현금·비상금 보관 기준 정리하기"],
-      ["책상·서류", "책상 위 정리하기 (상시 물건 최소화)"],
-      ["책상·서류", "필통·필기구 정리하기 (안 나오는 펜·중복 정리)"],
-      ["책상·서류", "책장 정리하기 (구역·주제별 재배치)"],
-      ["책상·서류", "책 정리하기 (재독·소장·나눔·판매 기준)"],
-      ["책상·서류", "이력서·자격증·포트폴리오 정리하기"],
-      ["책상·서류", "독서 목록 정리하기 (완독·읽을 책)"],
-      ["책상·서류", "다운로드 서류 정리하기 (각종 양식·계약서)"],
-      ["책상·서류", "명함 정리하기 (스캔 후 보관·폐기)"],
-      ["책상·서류", "노트·공책 정리하기 (다 쓴 노트 아카이브)"],
-      ["책상·서류", "보증서·설명서 정리하기 (디지털화·필수만 보관)"],
-      ["책상·서류", "학습 자료·강의 노트 정리하기"],
-      ["책상·서류", "사진 앨범·인화 사진 정리하기"],
-      ["책상·서류", "우편물·택배 박스·완충재 정리하기"],
-      ["옷·뷰티", "옷장 정리하기 (계절별·착용 빈도 기준)"],
-      ["옷·뷰티", "신발장 정리하기 (현관 비우기·수선·처분)"],
-      ["옷·뷰티", "액세서리 정리하기 (변색·미착용 정리)"],
-      ["옷·뷰티", "화장대 정리하기 (매일 쓰는 것 중심)"],
-      ["옷·뷰티", "쟁여놓은 화장품 정리하기 (유통기한·재고 상한)"],
-      ["옷·뷰티", "화장품 샘플 정리하기 (여행용·나눔·폐기)"],
-      ["옷·뷰티", "가방 속 정리하기 (파우치·영수증·쓰레기)"],
-      ["옷·뷰티", "우산 정리하기 (파손·분실 대비 개수 제한)"],
-      ["옷·뷰티", "쇼핑백·에코백 정리하기 (개수 상한선 정하기)"],
-      ["옷·뷰티", "속옷·양말·스타킹 정리하기 (짝·늘어난 것)"],
-      ["옷·뷰티", "외투·패딩·코트 정리하기 (세탁·커버)"],
-      ["옷·뷰티", "모자·스카프·장갑·벨트 정리하기"],
-      ["옷·뷰티", "향수·바디제품 정리하기"],
-      ["옷·뷰티", "미용기기·헤어툴 정리하기"],
-      ["옷·뷰티", "선글라스·안경·케이스 정리하기"],
-      ["옷·뷰티", "계절 의류 압축팩·수납함 라벨링"],
+      ["돈·금융·소비", "자산 현황 정리하기 (자산 로드맵)"],
+      ["돈·금융·소비", "가계부 정리하기 (수입·지출·고정비)"],
+      ["돈·금융·소비", "기프티콘·쿠폰 정리하기 (유효기간·사용처)"],
+      ["돈·금융·소비", "통장 정리하기 (휴면·목적별 계좌)"],
+      ["돈·금융·소비", "신용·체크카드 정리하기 (혜택·연회비 비교)"],
+      ["돈·금융·소비", "포인트·마일리지 정리하기 (소멸 예정 확인)"],
+      ["돈·금융·소비", "영수증 정리하기 (실비보험 청구·연말정산)"],
+      ["돈·금융·소비", "위시리스트 정리하기 (30일 룰로 선별)"],
+      ["돈·금융·소비", "청구서·고지서 정리하기 (자동이체 전환·보관 기준)"],
+      ["돈·금융·소비", "지갑 속 정리하기 (동전·멤버십·신분증)"],
+      ["돈·금융·소비", "보험 증권·보장 내역 정리하기"],
+      ["돈·금융·소비", "대출·할부 스케줄 정리하기"],
+      ["돈·금융·소비", "투자 포트폴리오·계좌 정리하기"],
+      ["돈·금융·소비", "세금·증빙 서류 폴더 정리하기"],
+      ["돈·금융·소비", "현금·비상금 보관 기준 정리하기"],
+      ["책상·서류·학습", "책상 위 정리하기 (상시 물건 최소화)"],
+      ["책상·서류·학습", "필통·필기구 정리하기 (안 나오는 펜·중복 정리)"],
+      ["책상·서류·학습", "책장 정리하기 (구역·주제별 재배치)"],
+      ["책상·서류·학습", "책 정리하기 (재독·소장·나눔·판매 기준)"],
+      ["책상·서류·학습", "이력서·자격증·포트폴리오 정리하기"],
+      ["책상·서류·학습", "독서 목록 정리하기 (완독·읽을 책)"],
+      ["책상·서류·학습", "다운로드 서류 정리하기 (각종 양식·계약서)"],
+      ["책상·서류·학습", "명함 정리하기 (스캔 후 보관·폐기)"],
+      ["책상·서류·학습", "노트·공책 정리하기 (다 쓴 노트 아카이브)"],
+      ["책상·서류·학습", "보증서·설명서 정리하기 (디지털화·필수만 보관)"],
+      ["책상·서류·학습", "학습 자료·강의 노트 정리하기"],
+      ["책상·서류·학습", "사진 앨범·인화 사진 정리하기"],
+      ["책상·서류·학습", "우편물·택배 박스·완충재 정리하기"],
+      ["옷·신발·뷰티", "옷장 정리하기 (계절별·착용 빈도 기준)"],
+      ["옷·신발·뷰티", "신발장 정리하기 (현관 비우기·수선·처분)"],
+      ["옷·신발·뷰티", "액세서리 정리하기 (변색·미착용 정리)"],
+      ["옷·신발·뷰티", "화장대 정리하기 (매일 쓰는 것 중심)"],
+      ["옷·신발·뷰티", "쟁여놓은 화장품 정리하기 (유통기한·재고 상한)"],
+      ["옷·신발·뷰티", "화장품 샘플 정리하기 (여행용·나눔·폐기)"],
+      ["옷·신발·뷰티", "가방 속 정리하기 (파우치·영수증·쓰레기)"],
+      ["옷·신발·뷰티", "우산 정리하기 (파손·분실 대비 개수 제한)"],
+      ["옷·신발·뷰티", "쇼핑백·에코백 정리하기 (개수 상한선 정하기)"],
+      ["옷·신발·뷰티", "속옷·양말·스타킹 정리하기 (짝·늘어난 것)"],
+      ["옷·신발·뷰티", "외투·패딩·코트 정리하기 (세탁·커버)"],
+      ["옷·신발·뷰티", "모자·스카프·장갑·벨트 정리하기"],
+      ["옷·신발·뷰티", "향수·바디제품 정리하기"],
+      ["옷·신발·뷰티", "미용기기·헤어툴 정리하기"],
+      ["옷·신발·뷰티", "선글라스·안경·케이스 정리하기"],
+      ["옷·신발·뷰티", "계절 의류 압축팩·수납함 라벨링"],
       ["주방·식생활", "냉장고 정리하기 (소비기한·존 구분)"],
       ["주방·식생활", "일회용품 정리하기 (배달 용기·소스·젓가락)"],
       ["주방·식생활", "식료품 팬트리 정리하기 (건면·통조림·양념)"],
@@ -1071,173 +1186,163 @@ HTML 아이콘
       ["주방·식생활", "행주·수세미·고무장갑 교체 주기 정리"],
       ["주방·식생활", "차·커피·원두·캡슐 정리하기"],
       ["주방·식생활", "장보기 리스트·식단 템플릿 정리하기"],
-      ["욕실·생활", "욕실 정리하기 (바닥 물건 없애기)"],
-      ["욕실·생활", "약통 정리하기 (오래된 약·상비약 리스트)"],
-      ["욕실·생활", "수건 정리하기 (장수 제한·걸레 전환)"],
-      ["욕실·생활", "세제·섬유유연제·청소용품 정리하기"],
-      ["욕실·생활", "휴지·물티슈·키친타월 여분 정리하기"],
-      ["욕실·생활", "구강·위생용품 정리하기 (칫솔·면도기 교체 주기)"],
-      ["욕실·생활", "영양제·건강기능식품 정리하기"],
-      ["욕실·생활", "반려동물 용품 정리하기 (해당 시)"],
-      ["욕실·생활", "침구·이불·베개 커버 정리하기"],
-      ["욕실·생활", "청소 도구 정리하기 (빗자루·밀대·필터)"],
-      ["욕실·생활", "비상용품 정리하기 (손전등·배터리·구급함)"],
-      ["욕실·생활", "전선·케이블·충전기 정리하기 (정체불명 선 처분)"],
-      ["루틴·마음", "하루 루틴 정리하기 (아침·퇴근·취침)"],
-      ["루틴·마음", "일기·다이어리 기록 정리하기"],
-      ["루틴·마음", "꿈 목록·버킷리스트 정리하기"],
-      ["루틴·마음", "공부·취미 활동 계획 세우기"],
-      ["루틴·마음", "주간·월간 일정 및 캘린더 정리하기"],
-      ["루틴·마음", "할 일 목록(To-Do) 정리하기 (핵심 3개만)"],
-      ["루틴·마음", "인간관계·모임 정리하기 (에너지 소모 모임 점검)"],
-      ["루틴·마음", "경조사·기념일 리스트 정리하기"],
-      ["루틴·마음", "선물 아이디어·감사 메모 정리하기"],
-      ["루틴·마음", "여행 체크리스트·짐 싸기 템플릿 정리하기"],
-      ["루틴·마음", "집안일 분담·청소 주기표 정리하기"],
-      ["루틴·마음", "'안 할 것(Not-To-Do) 리스트' 정리하기"]
+      ["욕실·건강·생활", "욕실 정리하기 (바닥 물건 없애기)"],
+      ["욕실·건강·생활", "약통 정리하기 (오래된 약·상비약 리스트)"],
+      ["욕실·건강·생활", "수건 정리하기 (장수 제한·걸레 전환)"],
+      ["욕실·건강·생활", "세제·섬유유연제·청소용품 정리하기"],
+      ["욕실·건강·생활", "휴지·물티슈·키친타월 여분 정리하기"],
+      ["욕실·건강·생활", "구강·위생용품 정리하기 (칫솔·면도기 교체 주기)"],
+      ["욕실·건강·생활", "영양제·건강기능식품 정리하기"],
+      ["욕실·건강·생활", "반려동물 용품 정리하기 (해당 시)"],
+      ["욕실·건강·생활", "침구·이불·베개 커버 정리하기"],
+      ["욕실·건강·생활", "청소 도구 정리하기 (빗자루·밀대·필터)"],
+      ["욕실·건강·생활", "비상용품 정리하기 (손전등·배터리·구급함)"],
+      ["욕실·건강·생활", "전선·케이블·충전기 정리하기 (정체불명 선 처분)"],
+      ["시간·루틴·마음", "하루 루틴 정리하기 (아침·퇴근·취침)"],
+      ["시간·루틴·마음", "일기·다이어리 기록 정리하기"],
+      ["시간·루틴·마음", "꿈 목록·버킷리스트 정리하기"],
+      ["시간·루틴·마음", "공부·취미 활동 계획 세우기"],
+      ["시간·루틴·마음", "주간·월간 일정 및 캘린더 정리하기"],
+      ["시간·루틴·마음", "할 일 목록(To-Do) 정리하기 (핵심 3개만)"],
+      ["시간·루틴·마음", "인간관계·모임 정리하기 (에너지 소모 모임 점검)"],
+      ["시간·루틴·마음", "경조사·기념일 리스트 정리하기"],
+      ["시간·루틴·마음", "선물 아이디어·감사 메모 정리하기"],
+      ["시간·루틴·마음", "여행 체크리스트·짐 싸기 템플릿 정리하기"],
+      ["시간·루틴·마음", "집안일 분담·청소 주기표 정리하기"],
+      ["시간·루틴·마음", "'안 할 것(Not-To-Do) 리스트' 정리하기"]
     ];
 
-    const CATEGORIES = ["전체", "디지털·스마트폰", "돈·금융", "책상·서류", "옷·뷰티", "주방·식생활", "욕실·생활", "루틴·마음"];
+    function makeInitialItems() {
+      return DEFAULT_ITEMS.map(([category, title], idx) => ({
+        id: "default-" + (idx + 1),
+        category,
+        title,
+        done: false,
+        custom: false
+      }));
+    }
 
-    let state = loadState();
+    let items = loadItems();
     let activeCategory = "전체";
+    let searchQuery = "";
     let lastDeleted = null;
     let toastTimer = null;
 
-    function loadState() {
+    function loadItems() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.items)) return parsed;
-        }
-      } catch (e) {}
-      return {
-        items: DEFAULT_ITEMS.map(([category, title], idx) => ({
-          id: "item-" + (idx + 1),
-          category,
-          title,
-          done: false
-        }))
-      };
+        if (!raw) return makeInitialItems();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : makeInitialItems();
+      } catch {
+        return makeInitialItems();
+      }
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch {
+        // ignore storage quota errors
+      }
     }
 
-    function setDateLabel() {
+    function formatToday() {
       const now = new Date();
-      const formatted = now.toLocaleDateString("ko-KR", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        weekday: "short"
-      });
-      document.getElementById("todayDate").textContent = formatted;
-    }
-
-    function renderChips() {
-      const row = document.getElementById("chipRow");
-      row.innerHTML = "";
-      CATEGORIES.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip" + (cat === activeCategory ? " active" : "");
-        btn.textContent = cat;
-        btn.addEventListener("click", () => {
-          activeCategory = cat;
-          renderChips();
-          renderList();
-        });
-        row.appendChild(btn);
-      });
+      const days = ["일", "월", "화", "수", "목", "금", "토"];
+      return `${now.getFullYear()}. ${now.getMonth() + 1}. ${now.getDate()}. (${days[now.getDay()]})`;
     }
 
     function updateStats() {
-      const total = state.items.length;
-      const done = state.items.filter(i => i.done).length;
-      const left = total - done;
+      const total = items.length;
+      const done = items.filter(i => i.done).length;
       const rate = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById("rateText").textContent = `${rate}%`;
+      document.getElementById("countText").textContent = `${done} / ${total} 완료`;
+      document.getElementById("progressBar").style.width = `${rate}%`;
+    }
 
-      document.getElementById("rateText").textContent = rate + "%";
-      document.getElementById("doneText").textContent = done + " / " + total;
-      document.getElementById("leftText").textContent = left + "개";
-      document.getElementById("progressFill").style.width = rate + "%";
+    function renderTabs() {
+      const categories = ["전체", ...Array.from(new Set(items.map(i => i.category)))];
+      const tabsEl = document.getElementById("categoryTabs");
+      if (!categories.includes(activeCategory)) activeCategory = "전체";
+
+      tabsEl.innerHTML = categories.map(cat => {
+        const count = cat === "전체" ? items.length : items.filter(i => i.category === cat).length;
+        const activeClass = cat === activeCategory ? "active" : "";
+        return `<button type="button" class="tab-btn ${activeClass}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)} (${count})</button>`;
+      }).join("");
+
+      tabsEl.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderTabs();
+          renderList();
+        });
+      });
     }
 
     function renderList() {
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      const hideDone = document.getElementById("hideDone").checked;
-      const container = document.getElementById("listContainer");
+      const listEl = document.getElementById("checklist");
+      const q = searchQuery.trim().toLowerCase();
 
-      const filtered = state.items.filter(item => {
-        if (activeCategory !== "전체" && item.category !== activeCategory) return false;
-        if (hideDone && item.done) return false;
-        if (query && !item.title.toLowerCase().includes(query) && !item.category.toLowerCase().includes(query)) {
-          return false;
-        }
-        return true;
+      const filtered = items.filter(item => {
+        const matchCat = activeCategory === "전체" || item.category === activeCategory;
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
       });
 
-      container.innerHTML = "";
-
       if (filtered.length === 0) {
-        container.innerHTML = '<div class="panel" style="text-align:center;color:var(--muted);">표시할 정리 항목이 없어요.</div>';
+        listEl.innerHTML = `<div class="empty-state">조건에 맞는 정리 항목이 없어요.<br />위에서 나만의 습관을 추가해 보세요.</div>`;
         return;
       }
 
-      filtered.forEach(item => {
-        const row = document.createElement("div");
-        row.className = "item" + (item.done ? " done" : "");
+      listEl.innerHTML = filtered.map(item => `
+        <article class="item ${item.done ? "done" : ""}" data-id="${item.id}">
+          <button
+            type="button"
+            class="check-btn"
+            aria-label="${escapeHtml(item.title)} 완료 체크"
+            aria-pressed="${item.done}"
+          >${item.done ? "✓" : ""}</button>
+          <div class="item-body">
+            <div class="item-title">${escapeHtml(item.title)}</div>
+            <div class="item-meta">${escapeHtml(item.category)}${item.custom ? " · 나만의 습관" : ""}</div>
+          </div>
+          <button
+            type="button"
+            class="delete-btn"
+            aria-label="${escapeHtml(item.title)} 삭제"
+            title="삭제"
+          >×</button>
+        </article>
+      `).join("");
 
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.checked = item.done;
-        checkbox.setAttribute("aria-label", item.title + " 완료 체크");
-        checkbox.addEventListener("change", () => {
-          item.done = checkbox.checked;
-          saveState();
-          updateStats();
-          renderList();
-        });
-
-        const body = document.createElement("div");
-        body.className = "item-body";
-
-        const title = document.createElement("div");
-        title.className = "item-title";
-        title.textContent = item.title;
-
-        const cat = document.createElement("span");
-        cat.className = "item-cat";
-        cat.textContent = item.category;
-
-        body.appendChild(title);
-        body.appendChild(cat);
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "delete-btn";
-        delBtn.textContent = "×";
-        delBtn.setAttribute("aria-label", item.title + " 삭제");
-        delBtn.addEventListener("click", () => {
-          const idx = state.items.findIndex(i => i.id === item.id);
-          if (idx !== -1) {
-            lastDeleted = { item: state.items[idx], index: idx };
-            state.items.splice(idx, 1);
-            saveState();
-            updateStats();
-            renderList();
-            showToast("'" + item.title + "' 항목을 삭제했어요.");
-          }
-        });
-
-        row.appendChild(checkbox);
-        row.appendChild(body);
-        row.appendChild(delBtn);
-        container.appendChild(row);
+      listEl.querySelectorAll(".item").forEach(row => {
+        const id = row.dataset.id;
+        row.querySelector(".check-btn").addEventListener("click", () => toggleItem(id));
+        row.querySelector(".item-body").addEventListener("click", () => toggleItem(id));
+        row.querySelector(".delete-btn").addEventListener("click", () => deleteItem(id));
       });
+    }
+
+    function toggleItem(id) {
+      items = items.map(item => item.id === id ? { ...item, done: !item.done } : item);
+      saveItems();
+      updateStats();
+      renderList();
+    }
+
+    function deleteItem(id) {
+      const idx = items.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      const [removed] = items.splice(idx, 1);
+      lastDeleted = { item: removed, index: idx };
+      saveItems();
+      updateStats();
+      renderTabs();
+      renderList();
+      showToast(`"${removed.title}" 삭제됨`);
     }
 
     function showToast(msg) {
@@ -1247,58 +1352,72 @@ HTML 아이콘
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.remove("show");
-      }, 4000);
+      }, 4500);
     }
 
-    document.getElementById("addForm").addEventListener("submit", e => {
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("addHabitForm").addEventListener("submit", e => {
       e.preventDefault();
       const input = document.getElementById("habitInput");
-      const select = document.getElementById("categorySelect");
+      const category = document.getElementById("habitCategory").value;
       const title = input.value.trim();
       if (!title) return;
 
-      state.items.unshift({
+      items.unshift({
         id: "custom-" + Date.now(),
-        category: select.value,
+        category,
         title,
-        done: false
+        done: false,
+        custom: true
       });
-      saveState();
       input.value = "";
+      saveItems();
       updateStats();
+      renderTabs();
       renderList();
-      showToast("새 습관을 추가했어요.");
+      showToast("나만의 습관이 추가되었어요!");
     });
 
-    document.getElementById("searchInput").addEventListener("input", renderList);
-    document.getElementById("hideDone").addEventListener("change", renderList);
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderList();
+    });
 
     document.getElementById("undoBtn").addEventListener("click", () => {
       if (!lastDeleted) return;
-      state.items.splice(lastDeleted.index, 0, lastDeleted.item);
+      items.splice(lastDeleted.index, 0, lastDeleted.item);
       lastDeleted = null;
-      saveState();
+      saveItems();
       updateStats();
+      renderTabs();
       renderList();
       document.getElementById("toast").classList.remove("show");
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
-      if (!confirm("모든 체크와 추가/삭제 내역을 초기 100개 목록으로 되돌릴까요?")) return;
-      localStorage.removeItem(STORAGE_KEY);
-      state = loadState();
+      if (!confirm("체크 기록과 추가한 습관을 기본 100개 목록으로 초기화할까요?")) return;
+      items = makeInitialItems();
+      lastDeleted = null;
       activeCategory = "전체";
+      searchQuery = "";
       document.getElementById("searchInput").value = "";
-      document.getElementById("hideDone").checked = false;
-      renderChips();
+      saveItems();
       updateStats();
+      renderTabs();
       renderList();
-      showToast("기본 목록으로 초기화했어요.");
+      showToast("기본 100개 목록으로 초기화되었어요.");
     });
 
-    setDateLabel();
-    renderChips();
+    document.getElementById("todayPill").textContent = formatToday();
     updateStats();
+    renderTabs();
     renderList();
   </script>
 </body>
